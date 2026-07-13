@@ -8,8 +8,8 @@ import queue
 
 
 def generate_problem():
-    """生成一道100以内整数的加减乘除运算题目。"""
-    ops = ['+', '-', '*', '/']
+    """生成一道100以内整数的加减乘除及乘方运算题目。"""
+    ops = ['+', '-', '*', '/', '**']
     op = random.choice(ops)
 
     if op == '+':
@@ -29,6 +29,12 @@ def generate_problem():
         a = random.randint(0, 20)
         b = random.randint(0, 20)
         answer = a * b
+
+    elif op == '**':
+        # 限制底数和指数，避免结果过大
+        a = random.randint(2, 9)
+        b = random.randint(2, 3)
+        answer = a ** b
 
     else:  # '/'
         # 确保除数不为0且能除尽
