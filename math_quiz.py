@@ -71,16 +71,54 @@ def format_remaining(seconds):
     return f"{m:02d}:{s:02d}"
 
 
-def main():
-    TOTAL_TIME = 60  # 总计时秒数
+def choose_total_time():
+    """让玩家选择游戏时长，返回秒数。"""
+    options = {
+        '1': 60,
+        '2': 120,
+        '3': 180,
+    }
 
+    print("请选择游戏时长：")
+    print("  1. 60 秒")
+    print("  2. 120 秒")
+    print("  3. 180 秒")
+    print("  4. 自定义")
+
+    while True:
+        choice = input("请输入选项 (1/2/3/4): ").strip()
+
+        if choice in options:
+            return options[choice]
+
+        if choice == '4':
+            custom = input("请输入自定义时长（秒）: ").strip()
+            try:
+                seconds = int(custom)
+            except ValueError:
+                print("❌ 请输入有效的整数秒数。")
+                continue
+
+            if seconds <= 0:
+                print("❌ 时长必须大于 0 秒。")
+                continue
+
+            return seconds
+
+        print("❌ 无效选项，请重新输入。")
+
+
+def main():
     print("=" * 50)
-    print("         🧮 1分钟数学运算挑战 🧮")
+    print("         🧮 数学运算挑战 🧮")
     print("=" * 50)
-    print("规则：在1分钟内尽可能多地答对题目。")
+    print("规则：在限定时间内尽可能多地答对题目。")
     print("      每题输入答案后按 Enter 确认。")
     print("=" * 50)
-    input("按 Enter 开始计时...")
+
+    TOTAL_TIME = choose_total_time()
+    print(f"\n已选择时长：{format_remaining(TOTAL_TIME)}，按 Enter 开始计时...")
+    input()
     print()
 
     start_time = time.time()
